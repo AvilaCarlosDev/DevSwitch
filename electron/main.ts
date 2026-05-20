@@ -6,7 +6,6 @@ import { v4 as uuidv4 } from "uuid";
 import * as path from "path";
 import { fileURLToPath } from "url";
 import { dirname } from "path";
-import os from "os";
 import { storageService } from "./services/storageService.ts";
 import type {
   CreateProfileInput,
@@ -24,25 +23,11 @@ import {
   openMacPermissionSettings,
 } from "./utils/permissionCheck.ts";
 import {
-  getProviderSSHConfig,
   isSSHAuthSuccess,
 } from "./utils/providerUtils.ts";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
-
-// Helper Variables
-const isWindows = os.platform() === "win32";
-const isMac = os.platform() === "darwin";
-const isLinux = os.platform() === "linux";
-
-const system = isLinux
-  ? "Linux"
-  : isMac
-    ? "Mac"
-    : isWindows
-      ? "Windows"
-      : "N/A";
 
 // TODO: Set to false for production
 const isDev = process.env.NODE_ENV === "development"; // false
